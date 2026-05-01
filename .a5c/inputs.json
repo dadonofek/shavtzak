@@ -1,0 +1,5 @@
+{
+  "projectDir": "/Users/ofek_cubic_mac/Projects/shavtzak",
+  "referenceDir": "/Users/ofek_cubic_mac/Library/Mobile Documents/com~apple~CloudDocs/מילואים/עזה 5000",
+  "prompt": "Build a military duty schedule (שבצק) web application. Input: attendance CSV (people by teams per day). Config: YAML requirements (tasks, block sizes, people count, constraints, minimum rest). Output: conflict-free schedule with simple web dashboard showing per-person timeline and exception indicators. Excel export matching the reference format. Hebrew RTL. Keep it simple - Python Flask + vanilla HTML/JS/CSS."
+}

@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block title %}שבצק - ראשי{% endblock %}
+
+{% block content %}
+
+{# ---- Status Display ---- #}
+<section class="status-section" id="status-section" style="display:none;">
+    <h3>מצב נוכחי</h3>
+    <div class="status-grid" id="status-grid">
+        <div class="status-item" id="status-people">
+            <span class="status-icon">&#128101;</span>
+            <span class="status-label">אנשים:</span>
+            <span class="status-value" id="status-people-val">לא נטענו</span>
+        </div>
+        <div class="status-item" id="status-base">
+            <span class="status-icon">&#128196;</span>
+            <span class="status-label">שבצק קודם:</span>
+            <span class="status-value" id="status-base-val">לא נטען</span>
+        </div>
+        <div class="status-item" id="status-schedule">
+            <span class="status-icon">&#128197;</span>
+            <span class="status-label">שבצק נוכחי:</span>
+            <span class="status-value" id="status-schedule-val">לא נוצר</span>
+        </div>
+    </div>
+</section>
+
+{# ---- Upload Section (existing CSV) ---- #}
+<section class="upload-section">
+    <h2>העלאת קבצים</h2>
+    <div class="upload-row">
+        <div class="drop-zone" id="drop-attendance" data-upload-url="{{ url_for('upload_attendance') }}">
+            <div class="drop-zone-icon">&#128196;</div>
+            <div class="drop-zone-label">קובץ נוכחות (CSV)</div>
+            <div class="drop-zone-hint">גרור לכאן או לחץ לבחירה</div>
+            <input type="file" class="drop-zone-input" accept=".csv" style="display:none;">
+            <div class="drop-zone-status" id="status-attendance"></div>
+        </div>
+        <div class="drop-zone" id="drop-config" data-upload-url="{{ url_for('upload_config') }}">
+            <div class="drop-zone-icon">&#9881;</div>
+            <div class="drop-zone-label">קובץ הגדרות (YAML)</div>
+            <div class="drop-zone-hint">אופציונלי - גרור או לחץ</div>
+            <input type="file" class="drop-zone-input" accept=".yaml,.yml" style="display:none;">
+            <div class="drop-zone-status" id="status-config"></div>
+        </div>
+    </div>
+    <div class="upload-actions">
+        <form action="{{ url_for('generate') }}" method="post" enctype="multipart/form-data" id="generate-form">
+            <input type="file" name="attendance" id="hidden-attendance" accept=".csv" style="display:none;">
+            <input type="file" name="config" id="hidden-config" accept=".yaml,.yml" style="display:none;">
+            <button type="submit" class="btn btn-primary btn-generate" id="btn-generate">צור שבצק</button>
+        </form>
+    </div>
+    {% if error %}
+    <div class="error-message">
+        <span class="badge-icon badge-error">!</span>
+        <strong>שגיאה:</strong> {{ error }}
+    </div>
+    {% endif %}
+</section>
+
+{# ---- HTML Attendance Upload Section ---- #}
+<section class="upload-section new-feature-section">
+    <h2>העלאת נתוני נוכחות מ-HTML</h2>
+    <p class="section-hint">העלה קבצי HTML מיוצאים ממערכת הנוכחות. ניתן להעלות מספר קבצים בו-זמנית.</p>
+    <div class="html-upload-area">
+        <div class="html-file-input">
+            <label for="html-files" class="file-label">קבצי HTML:</label>
+            <input type="file" id="html-files" accept=".html,.htm" multiple>
+        </div>
+        <div class="company-configs-area">
+            <h4>הגדרות פלגה (אופציונלי)</h4>
+            <div id="company-config-list">
+                <div class="company-config-row">
+                    <input type="text" class="company-name-input" placeholder="שם פלגה (למשל: פלגה א)">
+                    <input type="text" class="company-cutoff-input" placeholder="זמין עד (למשל: 12:00)">
+                    <button type="button" class="btn btn-small btn-remove-company" title="הסר" style="visibility:hidden;">&times;</button>
+                </div>
+            </div>
+            <button type="button" class="btn btn-small btn-add-company" id="btn-add-company">+ הוסף פלגה</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-upload-html">העלה נוכחות HTML</button>
+        <div class="upload-result" id="html-upload-result" style="display:none;"></div>
+    </div>
+</section>
+
+{# ---- Import Previous Schedule Section ---- #}
+<section class="upload-section new-feature-section">
+    <h2>ייבוא שבצק קודם</h2>
+    <p class="section-hint">העלה קובץ אקסל של שבצק קודם כדי להמשיך ממנו.</p>
+    <div class="import-area">
+        <div class="import-file-input">
+            <label for="prev-schedule-file" class="file-label">קובץ אקסל (.xlsx):</label>
+            <input type="file" id="prev-schedule-file" accept=".xlsx,.xls">
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-import-schedule">ייבא שבצק</button>
+        <div class="upload-result" id="import-result" style="display:none;"></div>
+    </div>
+</section>
+
+{# ---- Generate Next Day Section ---- #}
+<section class="upload-section new-feature-section">
+    <h2>יצירת שבצק ליום הבא</h2>
+    <p class="section-hint">ייצר שיבוצים ליום נוסף על בסיס השבצק הקודם שיובא.</p>
+    <div class="incremental-area">
+        <div class="incremental-date-input">
+            <label for="target-date" class="file-label">תאריך יעד:</label>
+            <input type="date" id="target-date">
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-generate-incremental" disabled>צור שבצק ליום הבא</button>
+        <div class="upload-result" id="incremental-result" style="display:none;"></div>
+    </div>
+</section>
+
+{# ---- Interactive Mode Button ---- #}
+<section class="upload-section new-feature-section interactive-entry-section">
+    <a href="{{ url_for('interactive') }}" class="btn btn-primary btn-interactive-mode" id="btn-interactive-mode"
+       {% if not (schedule and schedule.assignments) %}style="pointer-events:none;opacity:0.5;"{% endif %}>
+        מצב אינטראקטיבי
+    </a>
+    <span class="section-hint" id="interactive-hint">
+        {% if schedule and schedule.assignments %}
+            לחץ כדי לערוך שיבוצים ידנית
+        {% else %}
+            נדרש שבצק פעיל כדי להיכנס למצב אינטראקטיבי
+        {% endif %}
+    </span>
+</section>
+
+{# ---- Schedule Table ---- #}
+{% if schedule and schedule.assignments %}
+<section class="schedule-section">
+    <div class="section-header">
+        <h2>לוח משמרות</h2>
+        <a href="{{ url_for('export') }}" class="btn btn-export">ייצוא Excel</a>
+    </div>
+
+    {% for day in schedule.days %}
+    <div class="day-block">
+        <div class="day-header">{{ day.strftime('%-d.%-m.%Y') }} - {{ ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'][day.weekday()] if day.weekday() < 7 else '' }}</div>
+        <div class="table-wrapper">
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th class="col-hour">שעה</th>
+                    <th class="col-task">חמל</th>
+                    <th class="col-task">סיור</th>
+                    <th class="col-task">כיתת כוננות</th>
+                    <th class="col-task-short">ש"ג</th>
+                    <th class="col-task-short">מערבית</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% set hours = [6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,0,1,2,3,4,5] %}
+
+                {% for hour in hours %}
+                {% set hour_idx = loop.index0 %}
+                <tr>
+                    <td class="hour-cell">{{ "%02d:00"|format(hour) }}</td>
+
+                    {# --- 8h block columns --- #}
+                    {% for task_key in ['חמל', 'סיור', 'כיתת_כוננות'] %}
+                        {% if hour in [6, 14, 22] %}
+                            {% set block_assignments = [] %}
+                            {% for a in schedule.assignments %}
+                                {% if a.slot.date == day and a.task.name == task_key and a.slot.start_hour == hour and a.slot.duration_hours == 8 %}
+                                    {% if block_assignments.append(a) %}{% endif %}
+                                {% endif %}
+                            {% endfor %}
+
+                            {% if hour == 6 %}
+                                {% set bg = '#D6EAF8' %}
+                            {% elif hour == 14 %}
+                                {% set bg = '#FADBD8' %}
+                            {% else %}
+                                {% set bg = '#D5F5E3' %}
+                            {% endif %}
+
+                            <td rowspan="8" class="block-cell long-block" style="background-color: {{ bg }};">
+                                {% for a in block_assignments %}
+                                <a href="{{ url_for('dashboard', name=a.person.name) }}" class="person-link">{{ a.person.name }}</a>{% if not loop.last %}<br>{% endif %}
+                                {% endfor %}
+                            </td>
+                        {% else %}
+                            {# Cells covered by rowspan - no output #}
+                            {% set in_block = false %}
+                            {% if hour > 6 and hour < 14 %}{% set in_block = true %}
+                            {% elif hour > 14 and hour < 22 %}{% set in_block = true %}
+                            {% elif (hour > 22 or hour < 6) and hour != 22 %}{% set in_block = true %}
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {# --- 2h block columns --- #}
+                    {% for task_key in ['שג', 'מערבית'] %}
+                        {% if hour_idx % 2 == 0 %}
+                            {% set block_assignments = [] %}
+                            {% for a in schedule.assignments %}
+                                {% if a.slot.date == day and a.task.name == task_key and a.slot.start_hour == hour and a.slot.duration_hours == 2 %}
+                                    {% if block_assignments.append(a) %}{% endif %}
+                                {% endif %}
+                            {% endfor %}
+
+                            {% if hour >= 22 or hour < 6 %}
+                                {% set bg_short = '#FCF3CF' %}
+                            {% else %}
+                                {% set bg_short = '#E8DAEF' %}
+                            {% endif %}
+
+                            <td rowspan="2" class="block-cell short-block" style="background-color: {{ bg_short }};">
+                                {% for a in block_assignments %}
+                                <a href="{{ url_for('dashboard', name=a.person.name) }}" class="person-link">{{ a.person.name }}</a>{% if not loop.last %}<br>{% endif %}
+                                {% endfor %}
+                            </td>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+    {% endfor %}
+</section>
+
+{% elif not schedule %}
+<section class="empty-state">
+    <div class="empty-icon">&#128197;</div>
+    <p>טרם נוצר שבצק. העלה קובץ נוכחות כדי להתחיל.</p>
+</section>
+{% endif %}
+
+{# ---- Warnings Section ---- #}
+{% if warnings %}
+<section class="warnings-section">
+    <h3 id="warning-toggle" class="warnings-header">
+        <span class="warnings-toggle-icon" id="toggle-icon">&#9660;</span>
+        אזהרות ({{ warnings|length }})
+    </h3>
+    <ul id="warning-list" class="warning-list">
+        {% for w in warnings %}
+        <li class="warning-item warning-{{ w.severity.value }}">
+            <span class="badge-icon badge-{{ w.severity.value }}">
+                {% if w.severity.value == 'error' %}!{% elif w.severity.value == 'warning' %}&#9888;{% else %}i{% endif %}
+            </span>
+            {{ w.description }}
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+{% endblock %}

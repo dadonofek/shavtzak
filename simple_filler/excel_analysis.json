@@ -1,0 +1,2229 @@
+{
+  "excel_file": "/Users/ofek_cubic_mac/Projects/shavtzak/shavtzak_working_copy.xlsx",
+  "sheet_name": "Sheet1",
+  "total_rows": 161,
+  "day_sections": [
+    {
+      "day_label": "30.4 - חמישי",
+      "date": "2026-04-30",
+      "header_row": 28,
+      "column_header_row": 29,
+      "hours_start_row": 30,
+      "hours_end_row": 53
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "date": "2026-05-01",
+      "header_row": 55,
+      "column_header_row": 56,
+      "hours_start_row": 57,
+      "hours_end_row": 80
+    },
+    {
+      "day_label": "2.5- שבת",
+      "date": "2026-05-02",
+      "header_row": 82,
+      "column_header_row": 83,
+      "hours_start_row": 84,
+      "hours_end_row": 107
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "date": "2026-05-03",
+      "header_row": 109,
+      "column_header_row": 110,
+      "hours_start_row": 111,
+      "hours_end_row": 134
+    },
+    {
+      "day_label": "שני- 4.5",
+      "date": "2026-05-04",
+      "header_row": 136,
+      "column_header_row": 137,
+      "hours_start_row": 138,
+      "hours_end_row": 161
+    }
+  ],
+  "task_columns": {
+    "חמל": "B",
+    "סיור": "C",
+    "כיתת כוננות": "D",
+    "שג": "E",
+    "מערבית": "F"
+  },
+  "column_numbers": {
+    "B": 2,
+    "C": 3,
+    "D": 4,
+    "E": 5,
+    "F": 6
+  },
+  "slot_types": {
+    "חמל": "long_8h",
+    "סיור": "long_8h",
+    "כיתת כוננות": "long_8h",
+    "שג": "short_2h",
+    "מערבית": "short_2h"
+  },
+  "people_required": {
+    "חמל": 1,
+    "סיור": 3,
+    "כיתת כוננות": 4,
+    "שג": 1,
+    "מערבית": 1
+  },
+  "hours_sequence": [
+    "06:00",
+    "07:00",
+    "08:00",
+    "09:00",
+    "10:00",
+    "11:00",
+    "12:00",
+    "13:00",
+    "14:00",
+    "15:00",
+    "16:00",
+    "17:00",
+    "18:00",
+    "19:00",
+    "20:00",
+    "21:00",
+    "22:00",
+    "23:00",
+    "00:00",
+    "01:00",
+    "02:00",
+    "03:00",
+    "04:00",
+    "05:00"
+  ],
+  "long_block_starts": [
+    "07:00",
+    "15:00",
+    "23:00"
+  ],
+  "short_block_starts": [
+    "06:00",
+    "08:00",
+    "10:00",
+    "12:00",
+    "14:00",
+    "16:00",
+    "18:00",
+    "20:00",
+    "22:00",
+    "00:00",
+    "02:00",
+    "04:00"
+  ],
+  "people": [
+    {
+      "name": "ארליך",
+      "team": "ארליך",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "וילנר",
+      "team": "ארליך",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": false
+      }
+    },
+    {
+      "name": "איתי",
+      "team": "ארליך",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": false,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "סרי",
+      "team": "ארליך",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "פישר",
+      "team": "ארליך",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "קרמר",
+      "team": "ארליך",
+      "role": null,
+      "availability": {
+        "2026-04-29": false,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "יצחקי",
+      "team": "ארליך",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "אסיף",
+      "team": "אסיף",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "מוהר",
+      "team": "אסיף",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": false
+      }
+    },
+    {
+      "name": "חושן",
+      "team": "אסיף",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "אזולאי",
+      "team": "אסיף",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "ג׳ו",
+      "team": "אסיף",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "סוסק",
+      "team": "אסיף",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": false,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "ציפורי",
+      "team": "אסיף",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "בניה",
+      "team": "אסיף",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "סיני",
+      "team": "אסיף",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "יעקב",
+      "team": "אסיף",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "רן",
+      "team": "אסיף",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "וינטראוב",
+      "team": "חמליסטים",
+      "role": "חמל",
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "פישר_ח",
+      "team": "חמליסטים",
+      "role": "חמל",
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "קרפ",
+      "team": "חמליסטים",
+      "role": "חמל",
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": false,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "דדון",
+      "team": "צלפים",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "שרייבר",
+      "team": "צלפים",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    },
+    {
+      "name": "שובל",
+      "team": "צלפים",
+      "role": null,
+      "availability": {
+        "2026-04-29": true,
+        "2026-04-30": true,
+        "2026-05-01": true
+      }
+    }
+  ],
+  "names_in_excel_not_in_csv": [
+    "אביתר",
+    "אוראל",
+    "הרגס",
+    "וייזר",
+    "וייל",
+    "חנינא",
+    "יגל",
+    "מובחר",
+    "ניב רז",
+    "פלג",
+    "פריאנטה"
+  ],
+  "existing_assignments": [
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "07:00",
+      "task": "חמל",
+      "names": [
+        "פישר"
+      ],
+      "cell_ref": "B31",
+      "block_type": "long_8h",
+      "rows_span": "31-38"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "15:00",
+      "task": "חמל",
+      "names": [
+        "קרפ"
+      ],
+      "cell_ref": "B39",
+      "block_type": "long_8h",
+      "rows_span": "39-46"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "23:00",
+      "task": "חמל",
+      "names": [
+        "בניה"
+      ],
+      "cell_ref": "B47",
+      "block_type": "long_8h",
+      "rows_span": "47-54"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "07:00",
+      "task": "סיור",
+      "names": [
+        "וילנר",
+        "איתי",
+        "קרמר"
+      ],
+      "cell_ref": "C31",
+      "block_type": "long_8h",
+      "rows_span": "31-38"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "15:00",
+      "task": "סיור",
+      "names": [
+        "ארליך",
+        "סרי",
+        "וייזר"
+      ],
+      "cell_ref": "C39",
+      "block_type": "long_8h",
+      "rows_span": "39-46"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "23:00",
+      "task": "סיור",
+      "names": [
+        "דדון",
+        "שרייבר",
+        "שובל"
+      ],
+      "cell_ref": "C47",
+      "block_type": "long_8h",
+      "rows_span": "47-54"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "07:00",
+      "task": "כיתת כוננות",
+      "names": [
+        "אסיף",
+        "יעקב",
+        "שובל",
+        "שרייבר"
+      ],
+      "cell_ref": "D31",
+      "block_type": "long_8h",
+      "rows_span": "31-38"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "15:00",
+      "task": "כיתת כוננות",
+      "names": [
+        "אסיף",
+        "ג׳ו",
+        "ציפורי",
+        "בניה"
+      ],
+      "cell_ref": "D39",
+      "block_type": "long_8h",
+      "rows_span": "39-46"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "06:00",
+      "task": "שג",
+      "names": [
+        "בניה"
+      ],
+      "cell_ref": "E30",
+      "block_type": "short_2h",
+      "rows_span": "30-31"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "08:00",
+      "task": "שג",
+      "names": [
+        "חושן"
+      ],
+      "cell_ref": "E32",
+      "block_type": "short_2h",
+      "rows_span": "32-33"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "10:00",
+      "task": "שג",
+      "names": [
+        "פלג"
+      ],
+      "cell_ref": "E34",
+      "block_type": "short_2h",
+      "rows_span": "34-35"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "12:00",
+      "task": "שג",
+      "names": [
+        "דדון"
+      ],
+      "cell_ref": "E36",
+      "block_type": "short_2h",
+      "rows_span": "36-37"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "14:00",
+      "task": "שג",
+      "names": [
+        "הרגס"
+      ],
+      "cell_ref": "E38",
+      "block_type": "short_2h",
+      "rows_span": "38-39"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "16:00",
+      "task": "שג",
+      "names": [
+        "שרייבר"
+      ],
+      "cell_ref": "E40",
+      "block_type": "short_2h",
+      "rows_span": "40-41"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "18:00",
+      "task": "שג",
+      "names": [
+        "יצחקי"
+      ],
+      "cell_ref": "E42",
+      "block_type": "short_2h",
+      "rows_span": "42-43"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "20:00",
+      "task": "שג",
+      "names": [
+        "איתי"
+      ],
+      "cell_ref": "E44",
+      "block_type": "short_2h",
+      "rows_span": "44-45"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "22:00",
+      "task": "שג",
+      "names": [
+        "אזולאי"
+      ],
+      "cell_ref": "E46",
+      "block_type": "short_2h",
+      "rows_span": "46-47"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "00:00",
+      "task": "שג",
+      "names": [
+        "ציפורי"
+      ],
+      "cell_ref": "E48",
+      "block_type": "short_2h",
+      "rows_span": "48-49"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "02:00",
+      "task": "שג",
+      "names": [
+        "פלג"
+      ],
+      "cell_ref": "E50",
+      "block_type": "short_2h",
+      "rows_span": "50-51"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "04:00",
+      "task": "שג",
+      "names": [
+        "פריאנטה"
+      ],
+      "cell_ref": "E52",
+      "block_type": "short_2h",
+      "rows_span": "52-53"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "06:00",
+      "task": "מערבית",
+      "names": [
+        "סוסק"
+      ],
+      "cell_ref": "F30",
+      "block_type": "short_2h",
+      "rows_span": "30-31"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "08:00",
+      "task": "מערבית",
+      "names": [
+        "אזולאי"
+      ],
+      "cell_ref": "F32",
+      "block_type": "short_2h",
+      "rows_span": "32-33"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "10:00",
+      "task": "מערבית",
+      "names": [
+        "ציפורי"
+      ],
+      "cell_ref": "F34",
+      "block_type": "short_2h",
+      "rows_span": "34-35"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "12:00",
+      "task": "מערבית",
+      "names": [
+        "סיני"
+      ],
+      "cell_ref": "F36",
+      "block_type": "short_2h",
+      "rows_span": "36-37"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "14:00",
+      "task": "מערבית",
+      "names": [
+        "סוסק"
+      ],
+      "cell_ref": "F38",
+      "block_type": "short_2h",
+      "rows_span": "38-39"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "16:00",
+      "task": "מערבית",
+      "names": [
+        "יעקב"
+      ],
+      "cell_ref": "F40",
+      "block_type": "short_2h",
+      "rows_span": "40-41"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "18:00",
+      "task": "מערבית",
+      "names": [
+        "פישר"
+      ],
+      "cell_ref": "F42",
+      "block_type": "short_2h",
+      "rows_span": "42-43"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "20:00",
+      "task": "מערבית",
+      "names": [
+        "וילנר"
+      ],
+      "cell_ref": "F44",
+      "block_type": "short_2h",
+      "rows_span": "44-45"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "22:00",
+      "task": "מערבית",
+      "names": [
+        "מוהר"
+      ],
+      "cell_ref": "F46",
+      "block_type": "short_2h",
+      "rows_span": "46-47"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "00:00",
+      "task": "מערבית",
+      "names": [
+        "סוסק"
+      ],
+      "cell_ref": "F48",
+      "block_type": "short_2h",
+      "rows_span": "48-49"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "02:00",
+      "task": "מערבית",
+      "names": [
+        "סיני"
+      ],
+      "cell_ref": "F50",
+      "block_type": "short_2h",
+      "rows_span": "50-51"
+    },
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "04:00",
+      "task": "מערבית",
+      "names": [
+        "ארליך"
+      ],
+      "cell_ref": "F52",
+      "block_type": "short_2h",
+      "rows_span": "52-53"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "07:00",
+      "task": "חמל",
+      "names": [
+        "הרגס"
+      ],
+      "cell_ref": "B58",
+      "block_type": "long_8h",
+      "rows_span": "58-65"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "15:00",
+      "task": "חמל",
+      "names": [
+        "ג׳ו"
+      ],
+      "cell_ref": "B66",
+      "block_type": "long_8h",
+      "rows_span": "66-73"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "23:00",
+      "task": "חמל",
+      "names": [
+        "שובל"
+      ],
+      "cell_ref": "B74",
+      "block_type": "long_8h",
+      "rows_span": "74-81"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "07:00",
+      "task": "סיור",
+      "names": [
+        "אסיף",
+        "חושן",
+        "וינטראוב"
+      ],
+      "cell_ref": "C58",
+      "block_type": "long_8h",
+      "rows_span": "58-65"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "15:00",
+      "task": "סיור",
+      "names": [
+        "דדון",
+        "סוסק",
+        "בניה"
+      ],
+      "cell_ref": "C66",
+      "block_type": "long_8h",
+      "rows_span": "66-73"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "23:00",
+      "task": "סיור",
+      "names": [
+        "אסיף",
+        "אביתר",
+        "וינטראוב"
+      ],
+      "cell_ref": "C74",
+      "block_type": "long_8h",
+      "rows_span": "74-81"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "06:00",
+      "task": "שג",
+      "names": [
+        "סרי"
+      ],
+      "cell_ref": "E57",
+      "block_type": "short_2h",
+      "rows_span": "57-58"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "08:00",
+      "task": "שג",
+      "names": [
+        "ציפורי"
+      ],
+      "cell_ref": "E59",
+      "block_type": "short_2h",
+      "rows_span": "59-60"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "10:00",
+      "task": "שג",
+      "names": [
+        "ציפורי"
+      ],
+      "cell_ref": "E61",
+      "block_type": "short_2h",
+      "rows_span": "61-62"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "12:00",
+      "task": "שג",
+      "names": [
+        "פריאנטה"
+      ],
+      "cell_ref": "E63",
+      "block_type": "short_2h",
+      "rows_span": "63-64"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "14:00",
+      "task": "שג",
+      "names": [
+        "אזולאי"
+      ],
+      "cell_ref": "E65",
+      "block_type": "short_2h",
+      "rows_span": "65-66"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "16:00",
+      "task": "שג",
+      "names": [
+        "יגל"
+      ],
+      "cell_ref": "E67",
+      "block_type": "short_2h",
+      "rows_span": "67-68"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "18:00",
+      "task": "שג",
+      "names": [
+        "ציפורי"
+      ],
+      "cell_ref": "E69",
+      "block_type": "short_2h",
+      "rows_span": "69-70"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "20:00",
+      "task": "שג",
+      "names": [
+        "פריאנטה"
+      ],
+      "cell_ref": "E71",
+      "block_type": "short_2h",
+      "rows_span": "71-72"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "22:00",
+      "task": "שג",
+      "names": [
+        "חושן"
+      ],
+      "cell_ref": "E73",
+      "block_type": "short_2h",
+      "rows_span": "73-74"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "00:00",
+      "task": "שג",
+      "names": [
+        "יגל"
+      ],
+      "cell_ref": "E75",
+      "block_type": "short_2h",
+      "rows_span": "75-76"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "02:00",
+      "task": "שג",
+      "names": [
+        "ציפורי"
+      ],
+      "cell_ref": "E77",
+      "block_type": "short_2h",
+      "rows_span": "77-78"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "04:00",
+      "task": "שג",
+      "names": [
+        "פריאנטה"
+      ],
+      "cell_ref": "E79",
+      "block_type": "short_2h",
+      "rows_span": "79-80"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "06:00",
+      "task": "מערבית",
+      "names": [
+        "מוהר"
+      ],
+      "cell_ref": "F57",
+      "block_type": "short_2h",
+      "rows_span": "57-58"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "08:00",
+      "task": "מערבית",
+      "names": [
+        "מובחר"
+      ],
+      "cell_ref": "F59",
+      "block_type": "short_2h",
+      "rows_span": "59-60"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "10:00",
+      "task": "מערבית",
+      "names": [
+        "סיני"
+      ],
+      "cell_ref": "F61",
+      "block_type": "short_2h",
+      "rows_span": "61-62"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "12:00",
+      "task": "מערבית",
+      "names": [
+        "פלג"
+      ],
+      "cell_ref": "F63",
+      "block_type": "short_2h",
+      "rows_span": "63-64"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "14:00",
+      "task": "מערבית",
+      "names": [
+        "מוהר"
+      ],
+      "cell_ref": "F65",
+      "block_type": "short_2h",
+      "rows_span": "65-66"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "16:00",
+      "task": "מערבית",
+      "names": [
+        "חנינא"
+      ],
+      "cell_ref": "F67",
+      "block_type": "short_2h",
+      "rows_span": "67-68"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "18:00",
+      "task": "מערבית",
+      "names": [
+        "סיני"
+      ],
+      "cell_ref": "F69",
+      "block_type": "short_2h",
+      "rows_span": "69-70"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "20:00",
+      "task": "מערבית",
+      "names": [
+        "פלג"
+      ],
+      "cell_ref": "F71",
+      "block_type": "short_2h",
+      "rows_span": "71-72"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "22:00",
+      "task": "מערבית",
+      "names": [
+        "שרייבר"
+      ],
+      "cell_ref": "F73",
+      "block_type": "short_2h",
+      "rows_span": "73-74"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "00:00",
+      "task": "מערבית",
+      "names": [
+        "וייזר"
+      ],
+      "cell_ref": "F75",
+      "block_type": "short_2h",
+      "rows_span": "75-76"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "02:00",
+      "task": "מערבית",
+      "names": [
+        "סיני"
+      ],
+      "cell_ref": "F77",
+      "block_type": "short_2h",
+      "rows_span": "77-78"
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "04:00",
+      "task": "מערבית",
+      "names": [
+        "פלג"
+      ],
+      "cell_ref": "F79",
+      "block_type": "short_2h",
+      "rows_span": "79-80"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "07:00",
+      "task": "חמל",
+      "names": [
+        "הרגס"
+      ],
+      "cell_ref": "B85",
+      "block_type": "long_8h",
+      "rows_span": "85-92"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "15:00",
+      "task": "חמל",
+      "names": [
+        "ג׳ו"
+      ],
+      "cell_ref": "B93",
+      "block_type": "long_8h",
+      "rows_span": "93-100"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "23:00",
+      "task": "חמל",
+      "names": [
+        "פישר"
+      ],
+      "cell_ref": "B101",
+      "block_type": "long_8h",
+      "rows_span": "101-108"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "07:00",
+      "task": "סיור",
+      "names": [
+        "דדון",
+        "מוהר",
+        "אזולאי"
+      ],
+      "cell_ref": "C85",
+      "block_type": "long_8h",
+      "rows_span": "85-92"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "15:00",
+      "task": "סיור",
+      "names": [
+        "שרייבר",
+        "קרפ",
+        "בניה"
+      ],
+      "cell_ref": "C93",
+      "block_type": "long_8h",
+      "rows_span": "93-100"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "23:00",
+      "task": "סיור",
+      "names": [
+        "ניב רז",
+        "וילנר",
+        "סרי"
+      ],
+      "cell_ref": "C101",
+      "block_type": "long_8h",
+      "rows_span": "101-108"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "06:00",
+      "task": "שג",
+      "names": [
+        "חושן"
+      ],
+      "cell_ref": "E84",
+      "block_type": "short_2h",
+      "rows_span": "84-85"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "08:00",
+      "task": "שג",
+      "names": [
+        "יגל"
+      ],
+      "cell_ref": "E86",
+      "block_type": "short_2h",
+      "rows_span": "86-87"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "10:00",
+      "task": "שג",
+      "names": [
+        "אביתר"
+      ],
+      "cell_ref": "E88",
+      "block_type": "short_2h",
+      "rows_span": "88-89"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "12:00",
+      "task": "שג",
+      "names": [
+        "פריאנטה"
+      ],
+      "cell_ref": "E90",
+      "block_type": "short_2h",
+      "rows_span": "90-91"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "14:00",
+      "task": "שג",
+      "names": [
+        "וילנר"
+      ],
+      "cell_ref": "E92",
+      "block_type": "short_2h",
+      "rows_span": "92-93"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "16:00",
+      "task": "שג",
+      "names": [
+        "פישר"
+      ],
+      "cell_ref": "E94",
+      "block_type": "short_2h",
+      "rows_span": "94-95"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "18:00",
+      "task": "שג",
+      "names": [
+        "יצחקי"
+      ],
+      "cell_ref": "E96",
+      "block_type": "short_2h",
+      "rows_span": "96-97"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "20:00",
+      "task": "שג",
+      "names": [
+        "בניה"
+      ],
+      "cell_ref": "E98",
+      "block_type": "short_2h",
+      "rows_span": "98-99"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "22:00",
+      "task": "שג",
+      "names": [
+        "אזולאי"
+      ],
+      "cell_ref": "E100",
+      "block_type": "short_2h",
+      "rows_span": "100-101"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "00:00",
+      "task": "שג",
+      "names": [
+        "ציפורי"
+      ],
+      "cell_ref": "E102",
+      "block_type": "short_2h",
+      "rows_span": "102-103"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "02:00",
+      "task": "שג",
+      "names": [
+        "פלג"
+      ],
+      "cell_ref": "E104",
+      "block_type": "short_2h",
+      "rows_span": "104-105"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "04:00",
+      "task": "שג",
+      "names": [
+        "וינטראוב"
+      ],
+      "cell_ref": "E106",
+      "block_type": "short_2h",
+      "rows_span": "106-107"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "06:00",
+      "task": "מערבית",
+      "names": [
+        "שרייבר"
+      ],
+      "cell_ref": "F84",
+      "block_type": "short_2h",
+      "rows_span": "84-85"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "08:00",
+      "task": "מערבית",
+      "names": [
+        "סוסק"
+      ],
+      "cell_ref": "F86",
+      "block_type": "short_2h",
+      "rows_span": "86-87"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "10:00",
+      "task": "מערבית",
+      "names": [
+        "סיני"
+      ],
+      "cell_ref": "F88",
+      "block_type": "short_2h",
+      "rows_span": "88-89"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "12:00",
+      "task": "מערבית",
+      "names": [
+        "פלג"
+      ],
+      "cell_ref": "F90",
+      "block_type": "short_2h",
+      "rows_span": "90-91"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "14:00",
+      "task": "מערבית",
+      "names": [
+        "חנינא"
+      ],
+      "cell_ref": "F92",
+      "block_type": "short_2h",
+      "rows_span": "92-93"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "16:00",
+      "task": "מערבית",
+      "names": [
+        "קרמר"
+      ],
+      "cell_ref": "F94",
+      "block_type": "short_2h",
+      "rows_span": "94-95"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "18:00",
+      "task": "מערבית",
+      "names": [
+        "איתי"
+      ],
+      "cell_ref": "F96",
+      "block_type": "short_2h",
+      "rows_span": "96-97"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "20:00",
+      "task": "מערבית",
+      "names": [
+        "פריאנטה"
+      ],
+      "cell_ref": "F98",
+      "block_type": "short_2h",
+      "rows_span": "98-99"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "22:00",
+      "task": "מערבית",
+      "names": [
+        "מוהר"
+      ],
+      "cell_ref": "F100",
+      "block_type": "short_2h",
+      "rows_span": "100-101"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "00:00",
+      "task": "מערבית",
+      "names": [
+        "סוסק"
+      ],
+      "cell_ref": "F102",
+      "block_type": "short_2h",
+      "rows_span": "102-103"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "02:00",
+      "task": "מערבית",
+      "names": [
+        "סיני"
+      ],
+      "cell_ref": "F104",
+      "block_type": "short_2h",
+      "rows_span": "104-105"
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "04:00",
+      "task": "מערבית",
+      "names": [
+        "יעקב"
+      ],
+      "cell_ref": "F106",
+      "block_type": "short_2h",
+      "rows_span": "106-107"
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "07:00",
+      "task": "חמל",
+      "names": [
+        "דדון"
+      ],
+      "cell_ref": "B112",
+      "block_type": "long_8h",
+      "rows_span": "112-119"
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "15:00",
+      "task": "חמל",
+      "names": [
+        "ג׳ו"
+      ],
+      "cell_ref": "B120",
+      "block_type": "long_8h",
+      "rows_span": "120-127"
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "23:00",
+      "task": "חמל",
+      "names": [
+        "פישר"
+      ],
+      "cell_ref": "B128",
+      "block_type": "long_8h",
+      "rows_span": "128-135"
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "07:00",
+      "task": "סיור",
+      "names": [
+        "אסיף",
+        "מוהר",
+        "אזולאי"
+      ],
+      "cell_ref": "C112",
+      "block_type": "long_8h",
+      "rows_span": "112-119"
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "07:00",
+      "task": "חמל",
+      "names": [
+        "דדון"
+      ],
+      "cell_ref": "B139",
+      "block_type": "long_8h",
+      "rows_span": "139-146"
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "15:00",
+      "task": "חמל",
+      "names": [
+        "וייל"
+      ],
+      "cell_ref": "B147",
+      "block_type": "long_8h",
+      "rows_span": "147-154"
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "15:00",
+      "task": "סיור",
+      "names": [
+        "וייל"
+      ],
+      "cell_ref": "C147",
+      "block_type": "long_8h",
+      "rows_span": "147-154"
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "15:00",
+      "task": "כיתת כוננות",
+      "names": [
+        "וייל"
+      ],
+      "cell_ref": "D147",
+      "block_type": "long_8h",
+      "rows_span": "147-154"
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "14:00",
+      "task": "שג",
+      "names": [
+        "אוראל"
+      ],
+      "cell_ref": "E146",
+      "block_type": "short_2h",
+      "rows_span": "146-147"
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "14:00",
+      "task": "מערבית",
+      "names": [
+        "אוראל"
+      ],
+      "cell_ref": "F146",
+      "block_type": "short_2h",
+      "rows_span": "146-147"
+    }
+  ],
+  "empty_slots": [
+    {
+      "day_label": "30.4 - חמישי",
+      "hour": "23:00",
+      "task": "כיתת כוננות",
+      "cell_ref": "D47",
+      "block_start_hour": "23:00",
+      "block_type": "long_8h",
+      "people_needed": 4,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "07:00",
+      "task": "כיתת כוננות",
+      "cell_ref": "D58",
+      "block_start_hour": "07:00",
+      "block_type": "long_8h",
+      "people_needed": 4,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "15:00",
+      "task": "כיתת כוננות",
+      "cell_ref": "D66",
+      "block_start_hour": "15:00",
+      "block_type": "long_8h",
+      "people_needed": 4,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "1.5 - שישי",
+      "hour": "23:00",
+      "task": "כיתת כוננות",
+      "cell_ref": "D74",
+      "block_start_hour": "23:00",
+      "block_type": "long_8h",
+      "people_needed": 4,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "07:00",
+      "task": "כיתת כוננות",
+      "cell_ref": "D85",
+      "block_start_hour": "07:00",
+      "block_type": "long_8h",
+      "people_needed": 4,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "15:00",
+      "task": "כיתת כוננות",
+      "cell_ref": "D93",
+      "block_start_hour": "15:00",
+      "block_type": "long_8h",
+      "people_needed": 4,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "2.5- שבת",
+      "hour": "23:00",
+      "task": "כיתת כוננות",
+      "cell_ref": "D101",
+      "block_start_hour": "23:00",
+      "block_type": "long_8h",
+      "people_needed": 4,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "15:00",
+      "task": "סיור",
+      "cell_ref": "C120",
+      "block_start_hour": "15:00",
+      "block_type": "long_8h",
+      "people_needed": 3,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "23:00",
+      "task": "סיור",
+      "cell_ref": "C128",
+      "block_start_hour": "23:00",
+      "block_type": "long_8h",
+      "people_needed": 3,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "07:00",
+      "task": "כיתת כוננות",
+      "cell_ref": "D112",
+      "block_start_hour": "07:00",
+      "block_type": "long_8h",
+      "people_needed": 4,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "15:00",
+      "task": "כיתת כוננות",
+      "cell_ref": "D120",
+      "block_start_hour": "15:00",
+      "block_type": "long_8h",
+      "people_needed": 4,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "23:00",
+      "task": "כיתת כוננות",
+      "cell_ref": "D128",
+      "block_start_hour": "23:00",
+      "block_type": "long_8h",
+      "people_needed": 4,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "06:00",
+      "task": "שג",
+      "cell_ref": "E111",
+      "block_start_hour": "06:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "08:00",
+      "task": "שג",
+      "cell_ref": "E113",
+      "block_start_hour": "08:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "10:00",
+      "task": "שג",
+      "cell_ref": "E115",
+      "block_start_hour": "10:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "12:00",
+      "task": "שג",
+      "cell_ref": "E117",
+      "block_start_hour": "12:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "14:00",
+      "task": "שג",
+      "cell_ref": "E119",
+      "block_start_hour": "14:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "16:00",
+      "task": "שג",
+      "cell_ref": "E121",
+      "block_start_hour": "16:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "18:00",
+      "task": "שג",
+      "cell_ref": "E123",
+      "block_start_hour": "18:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "20:00",
+      "task": "שג",
+      "cell_ref": "E125",
+      "block_start_hour": "20:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "22:00",
+      "task": "שג",
+      "cell_ref": "E127",
+      "block_start_hour": "22:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "00:00",
+      "task": "שג",
+      "cell_ref": "E129",
+      "block_start_hour": "00:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "02:00",
+      "task": "שג",
+      "cell_ref": "E131",
+      "block_start_hour": "02:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "04:00",
+      "task": "שג",
+      "cell_ref": "E133",
+      "block_start_hour": "04:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "06:00",
+      "task": "מערבית",
+      "cell_ref": "F111",
+      "block_start_hour": "06:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "08:00",
+      "task": "מערבית",
+      "cell_ref": "F113",
+      "block_start_hour": "08:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "10:00",
+      "task": "מערבית",
+      "cell_ref": "F115",
+      "block_start_hour": "10:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "12:00",
+      "task": "מערבית",
+      "cell_ref": "F117",
+      "block_start_hour": "12:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "14:00",
+      "task": "מערבית",
+      "cell_ref": "F119",
+      "block_start_hour": "14:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "16:00",
+      "task": "מערבית",
+      "cell_ref": "F121",
+      "block_start_hour": "16:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "18:00",
+      "task": "מערבית",
+      "cell_ref": "F123",
+      "block_start_hour": "18:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "20:00",
+      "task": "מערבית",
+      "cell_ref": "F125",
+      "block_start_hour": "20:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "22:00",
+      "task": "מערבית",
+      "cell_ref": "F127",
+      "block_start_hour": "22:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "00:00",
+      "task": "מערבית",
+      "cell_ref": "F129",
+      "block_start_hour": "00:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "02:00",
+      "task": "מערבית",
+      "cell_ref": "F131",
+      "block_start_hour": "02:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "ראשון- 3.5",
+      "hour": "04:00",
+      "task": "מערבית",
+      "cell_ref": "F133",
+      "block_start_hour": "04:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "23:00",
+      "task": "חמל",
+      "cell_ref": "B155",
+      "block_start_hour": "23:00",
+      "block_type": "long_8h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "07:00",
+      "task": "סיור",
+      "cell_ref": "C139",
+      "block_start_hour": "07:00",
+      "block_type": "long_8h",
+      "people_needed": 3,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "15:00",
+      "task": "סיור",
+      "cell_ref": "C147",
+      "block_start_hour": "15:00",
+      "block_type": "long_8h",
+      "people_needed": 2,
+      "currently_assigned": [
+        "וייל"
+      ]
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "23:00",
+      "task": "סיור",
+      "cell_ref": "C155",
+      "block_start_hour": "23:00",
+      "block_type": "long_8h",
+      "people_needed": 3,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "07:00",
+      "task": "כיתת כוננות",
+      "cell_ref": "D139",
+      "block_start_hour": "07:00",
+      "block_type": "long_8h",
+      "people_needed": 4,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "15:00",
+      "task": "כיתת כוננות",
+      "cell_ref": "D147",
+      "block_start_hour": "15:00",
+      "block_type": "long_8h",
+      "people_needed": 3,
+      "currently_assigned": [
+        "וייל"
+      ]
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "23:00",
+      "task": "כיתת כוננות",
+      "cell_ref": "D155",
+      "block_start_hour": "23:00",
+      "block_type": "long_8h",
+      "people_needed": 4,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "06:00",
+      "task": "שג",
+      "cell_ref": "E138",
+      "block_start_hour": "06:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "08:00",
+      "task": "שג",
+      "cell_ref": "E140",
+      "block_start_hour": "08:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "10:00",
+      "task": "שג",
+      "cell_ref": "E142",
+      "block_start_hour": "10:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "12:00",
+      "task": "שג",
+      "cell_ref": "E144",
+      "block_start_hour": "12:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "16:00",
+      "task": "שג",
+      "cell_ref": "E148",
+      "block_start_hour": "16:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "18:00",
+      "task": "שג",
+      "cell_ref": "E150",
+      "block_start_hour": "18:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "20:00",
+      "task": "שג",
+      "cell_ref": "E152",
+      "block_start_hour": "20:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "22:00",
+      "task": "שג",
+      "cell_ref": "E154",
+      "block_start_hour": "22:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "00:00",
+      "task": "שג",
+      "cell_ref": "E156",
+      "block_start_hour": "00:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "02:00",
+      "task": "שג",
+      "cell_ref": "E158",
+      "block_start_hour": "02:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "04:00",
+      "task": "שג",
+      "cell_ref": "E160",
+      "block_start_hour": "04:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "06:00",
+      "task": "מערבית",
+      "cell_ref": "F138",
+      "block_start_hour": "06:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "08:00",
+      "task": "מערבית",
+      "cell_ref": "F140",
+      "block_start_hour": "08:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "10:00",
+      "task": "מערבית",
+      "cell_ref": "F142",
+      "block_start_hour": "10:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "12:00",
+      "task": "מערבית",
+      "cell_ref": "F144",
+      "block_start_hour": "12:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "16:00",
+      "task": "מערבית",
+      "cell_ref": "F148",
+      "block_start_hour": "16:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "18:00",
+      "task": "מערבית",
+      "cell_ref": "F150",
+      "block_start_hour": "18:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "20:00",
+      "task": "מערבית",
+      "cell_ref": "F152",
+      "block_start_hour": "20:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "22:00",
+      "task": "מערבית",
+      "cell_ref": "F154",
+      "block_start_hour": "22:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "00:00",
+      "task": "מערבית",
+      "cell_ref": "F156",
+      "block_start_hour": "00:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "02:00",
+      "task": "מערבית",
+      "cell_ref": "F158",
+      "block_start_hour": "02:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    },
+    {
+      "day_label": "שני- 4.5",
+      "hour": "04:00",
+      "task": "מערבית",
+      "cell_ref": "F160",
+      "block_start_hour": "04:00",
+      "block_type": "short_2h",
+      "people_needed": 1,
+      "currently_assigned": []
+    }
+  ],
+  "summary": {
+    "total_existing_assignments": 102,
+    "total_empty_slots": 65,
+    "per_day": {
+      "30.4 - חמישי": {
+        "assigned_count": 32,
+        "empty_count": 1,
+        "empty_tasks": {
+          "כיתת כוננות": 1
+        }
+      },
+      "1.5 - שישי": {
+        "assigned_count": 30,
+        "empty_count": 3,
+        "empty_tasks": {
+          "כיתת כוננות": 3
+        }
+      },
+      "2.5- שבת": {
+        "assigned_count": 30,
+        "empty_count": 3,
+        "empty_tasks": {
+          "כיתת כוננות": 3
+        }
+      },
+      "ראשון- 3.5": {
+        "assigned_count": 4,
+        "empty_count": 29,
+        "empty_tasks": {
+          "סיור": 2,
+          "כיתת כוננות": 3,
+          "שג": 12,
+          "מערבית": 12
+        }
+      },
+      "שני- 4.5": {
+        "assigned_count": 6,
+        "empty_count": 29,
+        "empty_tasks": {
+          "חמל": 1,
+          "סיור": 3,
+          "כיתת כוננות": 3,
+          "שג": 11,
+          "מערבית": 11
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads (user data)
+uploads/*.csv
+uploads/*.yaml
+uploads/*.xlsx
+uploads/*.html
+!uploads/.gitkeep
+
+# Working copies
+shavtzak_working_copy.xlsx
+
+# Babysitter orchestration
+.a5c/runs/
+.a5c/cache/
+.a5c/logs/
+.a5c/node_modules/
+
+# Playwright
+.playwright-mcp/
+
+# Screenshots
+*.png

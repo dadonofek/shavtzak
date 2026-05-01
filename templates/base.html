@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}שבצק - לוח משמרות{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ range(100000) | random }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <h1 class="site-title">
+                <a href="{{ url_for('index') }}">שבצק</a>
+            </h1>
+            <nav class="site-nav">
+                <a href="{{ url_for('index') }}">ראשי</a>
+                {% if schedule and schedule.assignments %}
+                <a href="{{ url_for('interactive') }}">לוח משמרות</a>
+                <a href="{{ url_for('export') }}" class="btn-export-nav">ייצוא XLSX</a>
+                {% endif %}
+            </nav>
+        </div>
+        {% if schedule and schedule.assignments %}
+        <nav class="people-nav">
+            {% set people = schedule.get_all_people() %}
+            {% for person_name in people %}
+            <a href="{{ url_for('dashboard', name=person_name) }}" class="people-nav-link">{{ person_name }}</a>
+            {% endfor %}
+        </nav>
+        {% endif %}
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>שבצק &copy; 2026</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

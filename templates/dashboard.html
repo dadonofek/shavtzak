@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}דשבורד - {{ name }}{% endblock %}
+
+{% block content %}
+{# ---- Dashboard Header ---- #}
+<section class="dashboard-header">
+    <a href="{{ url_for('index') }}" class="back-link">&#8592; חזרה ללוח</a>
+    <h2>דשבורד אישי - {{ name }}</h2>
+</section>
+
+{# ---- Summary Cards ---- #}
+<section class="person-summary">
+    <div class="summary-cards">
+        <div class="summary-card">
+            <span class="card-label">צוות</span>
+            <span class="card-value card-value-text">
+                {{ assignments[0].person.team if assignments else '---' }}
+            </span>
+        </div>
+        <div class="summary-card">
+            <span class="card-label">סה"כ שעות</span>
+            <span class="card-value">
+                {{ assignments|map(attribute='slot.duration_hours')|sum if assignments else 0 }}
+            </span>
+        </div>
+        <div class="summary-card">
+            <span class="card-label">סה"כ משימות</span>
+            <span class="card-value">{{ assignments|length }}</span>
+        </div>
+        <div class="summary-card">
+            <span class="card-label">משמרות לילה</span>
+            <span class="card-value">
+                {{ schedule.person_night_count(name) if schedule else 0 }}
+            </span>
+        </div>
+    </div>
+</section>
+
+{# ---- Timeline Bar Chart ---- #}
+<section class="timeline-section">
+    <h3>ציר זמן</h3>
+    {% if assignments %}
+    {% set sorted_assignments = assignments|sort(attribute='slot.absolute_start') %}
+
+    {# Group assignments by day #}
+    {% set days_seen = [] %}
+    {% for a in sorted_assignments %}
+        {% if a.slot.date not in days_seen %}
+            {% if days_seen.append(a.slot.date) %}{% endif %}
+        {% endif %}
+    {% endfor %}
+
+    {% for day in days_seen %}
+    <div class="timeline-day">
+        <h4 class="timeline-day-header">{{ day.strftime('%-d.%-m.%Y') }}</h4>
+        <div class="timeline-bar-container">
+            {# Hour labels across the top #}
+            <div class="timeline-hours">
+                {% for h in range(6, 30) %}
+                <div class="timeline-hour-label">{{ "%02d"|format(h % 24) }}</div>
+                {% endfor %}
+            </div>
+            {# Assignment blocks positioned on the timeline #}
+            <div class="timeline-bar">
+                {% for a in sorted_assignments %}
+                {% if a.slot.date == day %}
+                    {# Calculate position: 06:00 = 0, wrapping past midnight #}
+                    {% set adj_start = a.slot.start_hour - 6 if a.slot.start_hour >= 6 else a.slot.start_hour + 18 %}
+                    {% set left_pct = (adj_start / 24.0 * 100) %}
+                    {% set width_pct = (a.slot.duration_hours / 24.0 * 100) %}
+                    <div class="timeline-block-bar{% if a.slot.is_night %} timeline-night{% endif %}"
+                         style="right: {{ left_pct }}%; width: {{ width_pct }}%; background-color: {{ a.task.color }};"
+                         title="{{ a.task.display_name }} {{ a.slot.block_label }}">
+                        <span class="timeline-block-text">{{ a.task.display_name }}</span>
+                    </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    {% else %}
+    <p class="empty-text">אין משימות מוקצות.</p>
+    {% endif %}
+</section>
+
+{# ---- Assignments Table ---- #}
+{% if assignments %}
+<section class="assignments-table-section">
+    <h3>כל המשימות</h3>
+    <div class="table-wrapper">
+    <table class="assignments-table">
+        <thead>
+            <tr>
+                <th>תאריך</th>
+                <th>שעות</th>
+                <th>משימה</th>
+                <th>משך</th>
+                <th>סוג</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% set sorted_assignments = assignments|sort(attribute='slot.absolute_start') %}
+            {% for a in sorted_assignments %}
+            <tr>
+                <td>{{ a.slot.date.strftime('%-d.%-m') }}</td>
+                <td>{{ a.slot.block_label }}</td>
+                <td>
+                    <span class="task-color-dot" style="background-color: {{ a.task.color }};"></span>
+                    {{ a.task.display_name }}
+                </td>
+                <td>{{ a.slot.duration_hours }} שעות</td>
+                <td>{% if a.slot.is_night %}<span class="night-badge">לילה</span>{% else %}יום{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</section>
+
+{# ---- Task Summary ---- #}
+<section class="task-summary-section">
+    <h3>סיכום לפי משימה</h3>
+    <table class="summary-table">
+        <thead>
+            <tr>
+                <th>משימה</th>
+                <th>כמות</th>
+                <th>שעות</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% set task_counts = {} %}
+            {% for a in assignments %}
+                {% if a.task.display_name in task_counts %}
+                    {% if task_counts.update({a.task.display_name: {'count': task_counts[a.task.display_name].count + 1, 'hours': task_counts[a.task.display_name].hours + a.slot.duration_hours}}) %}{% endif %}
+                {% else %}
+                    {% if task_counts.update({a.task.display_name: {'count': 1, 'hours': a.slot.duration_hours}}) %}{% endif %}
+                {% endif %}
+            {% endfor %}
+            {% for task_name, data in task_counts.items() %}
+            <tr>
+                <td>{{ task_name }}</td>
+                <td>{{ data.count }}</td>
+                <td>{{ data.hours }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endif %}
+
+{# ---- Personal Warnings ---- #}
+{% if warnings %}
+<section class="warnings-section dashboard-warnings">
+    <h3>
+        <span class="badge-icon badge-error">!</span>
+        אזהרות אישיות ({{ warnings|length }})
+    </h3>
+    <ul class="warning-list">
+        {% for w in warnings %}
+        <li class="warning-item warning-{{ w.severity.value }}">
+            <span class="badge-icon badge-{{ w.severity.value }}">
+                {% if w.severity.value == 'error' %}!{% elif w.severity.value == 'warning' %}&#9888;{% else %}i{% endif %}
+            </span>
+            {{ w.description }}
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+{% endblock %}

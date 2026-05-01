@@ -1,0 +1,90 @@
+{
+  "overall_score": 8,
+  "first_impression": "Significant improvement over v1. All 12 reported issues have been addressed in the code. The app now has server-side validation, double-click protection, keyboard shortcuts, persistent server-side log, unskip functionality, distinct unavailability styling, fairness color coding, visual assignment confirmation, and better progress stats. The single-page slot-by-slot workflow remains clean and fast. A few minor issues remain.",
+  "issues": [
+    {
+      "severity": "medium",
+      "description": "reload_state() is only called inside 'if __name__ == __main__', not on module import. Any WSGI server (gunicorn, uwsgi) or test client that imports the app will get schedule=None, causing a 500 error on /api/current-slot. This is a deployment blocker.",
+      "suggestion": "Either call reload_state() at module level (after the function definition), or add a before_first_request handler, or check for None in API routes and auto-initialize. Example: add 'reload_state()' after line 61.",
+      "file": "app.py",
+      "location": "Module-level state initialization (line 56-60) vs __main__ block (line 604)"
+    },
+    {
+      "severity": "medium",
+      "description": "The refresh() function makes 3 sequential API calls (current-slot, log, skipped) on every render. This means 3 round-trips per action. Under poor network conditions or with many users, this triples perceived latency. The log and skipped counts could be bundled into the current-slot response.",
+      "suggestion": "Include 'log' and 'skipped_count' fields directly in the /api/current-slot response to reduce refresh to a single API call. Keep the separate endpoints for backwards compatibility but make refresh() use the bundled data.",
+      "file": "app.py",
+      "location": "JS refresh() function (line 114-123) and api_current_slot route (line 471-501)"
+    },
+    {
+      "severity": "medium",
+      "description": "No error handling in fetchJSON(). If any API call returns a 500 (e.g., schedule is None, or Excel file is locked), the app silently breaks with no user feedback. The loading spinner shows 'טוען...' forever.",
+      "suggestion": "Add try/catch around refresh(). On error, show a visible error message in the UI (e.g., red banner) with a retry button. Check response.ok before calling .json().",
+      "file": "app.py",
+      "location": "JS fetchJSON() function (line 109-112)"
+    },
+    {
+      "severity": "low",
+      "description": "The 150ms setTimeout in assign() adds artificial delay to every assignment. Over 65 slots, this adds ~10 seconds of cumulative wait time. The visual confirmation (yellow highlight) is a good idea but the delay could be shorter.",
+      "suggestion": "Reduce the timeout to 80ms or use a CSS transition that does not block the API call (fire the POST immediately, show the highlight in parallel).",
+      "file": "app.py",
+      "location": "JS assign() function (line 280)"
+    },
+    {
+      "severity": "low",
+      "description": "The 'unskip' action clears ALL skipped slots at once (skipped_slots.clear()). If the officer skipped 5 slots and only wants to return to the last one, they get all 5 back. There is no selective unskip.",
+      "suggestion": "Consider adding a 'return to last skipped' option that pops the most recent skip, or show a list of skipped slots to choose from. The current 'clear all' is acceptable for v1 but could be improved.",
+      "file": "app.py",
+      "location": "api_unskip route (line 554-557)"
+    },
+    {
+      "severity": "low",
+      "description": "Keyboard shortcut Space triggers assign-suggested but also scrolls the page in most browsers. While preventDefault() is called, the Space key is unusual for this action. Enter alone is sufficient.",
+      "suggestion": "Remove Space from the assign-suggested shortcut to avoid interfering with normal page scrolling. Keep Enter only.",
+      "file": "app.py",
+      "location": "JS keydown listener (line 334)"
+    },
+    {
+      "severity": "low",
+      "description": "The assignment log has no timestamps. When reviewing what was done, the officer cannot tell when each assignment was made or how long the session has been running.",
+      "suggestion": "Add a timestamp to each log entry (e.g., '14:32 - רן -> חמל 07:00'). Store the timestamp server-side in assignment_log.",
+      "file": "app.py",
+      "location": "api_assign route log_entry creation (line 524-533)"
+    }
+  ],
+  "what_works_well": [
+    "Server-side validation (Issue #1): Returns 400 with clear error for invalid/unavailable person names. Verified with test - assigning 'NONEXISTENT' returns 400.",
+    "Double-click protection (Issue #2): isProcessing flag + CSS pointer-events:none + opacity change. Clean implementation that covers all action buttons and card clicks.",
+    "Unskip functionality (Issue #3): Skip/unskip cycle works correctly. Skipped count shows 1 after skip, 0 after unskip. Button appears conditionally when skipped > 0.",
+    "Server-side log (Issue #4): Log persists across refreshes. /api/log endpoint returns structured entries. UI fetches and renders server log on every refresh.",
+    "Visual confirmation (Issue #5): 'assigning' CSS class with yellow highlight applied before API call. Good feedback pattern.",
+    "Task colors and duration (Issue #6): TASK_COLORS dict with 5 distinct colors. TASK_DURATION_TEXT provides '8 שעות' / '2 שעות'. Delivered via API response.",
+    "Fairness color coding (Issue #7): Three tiers (low/mid/high) with white/yellow/orange backgrounds. Larger 30px badges with 14px font. Easy to scan at a glance.",
+    "Keyboard shortcuts (Issue #8): Enter=assign suggested, Escape=skip, Ctrl+Z=undo. Shortcut hints shown on buttons and in a dedicated hint bar above controls.",
+    "Scroll preservation (Issue #9): Log section scroll position saved and restored after innerHTML replacement. Simple and effective.",
+    "Distinct unavailability styles (Issue #10): Four visual categories - not_present (dimmed gray), overlap/rest (red border), ineligible (orange border), other. Reason text is 13px. Good differentiation.",
+    "Progress stats (Issue #11): Shows 'ריקים: X | דולגו: Y | שובצו: Z' separately. Skipped count properly subtracted from empty count.",
+    "RTL layout is correct throughout. Hebrew text renders properly. Card grid is responsive."
+  ],
+  "missing_features": [
+    "No confirmation dialog or toast notification when assignment succeeds or fails. Failed assignments are only logged to console.warn.",
+    "No way to see the full schedule overview (what has been filled so far) without exporting to Excel.",
+    "No auto-save or session recovery. If the server restarts, assignment_log and skipped_slots are lost (though the Excel file retains assignments).",
+    "No mobile optimization beyond viewport meta tag. The 160px card grid works but buttons and cards could use larger touch targets on phones.",
+    "No dark mode support for late-night scheduling sessions."
+  ],
+  "fixes_verification": {
+    "issue_1_server_validation": "PASS - Returns 400 for invalid person",
+    "issue_2_double_click": "PASS - isProcessing flag, CSS processing state",
+    "issue_3_unskip": "PASS - Skip/unskip cycle works, button shows conditionally",
+    "issue_4_server_log": "PASS - /api/log endpoint, fetched on refresh",
+    "issue_5_visual_confirmation": "PASS - assigning class with yellow highlight",
+    "issue_6_colors_duration": "PASS - 5 distinct colors, duration text in API",
+    "issue_7_fairness": "PASS - 3-tier color coding, 30px badges",
+    "issue_8_keyboard": "PASS - Enter/Escape/Ctrl+Z shortcuts with hints",
+    "issue_9_scroll": "PASS - Scroll position saved/restored",
+    "issue_10_unavail_styles": "PASS - 4 distinct unavailability CSS classes",
+    "issue_11_progress_stats": "PASS - Separate empty/skipped/filled counts",
+    "issue_12_not_listed_but_implied": "N/A"
+  }
+}

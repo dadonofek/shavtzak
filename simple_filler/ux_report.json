@@ -1,0 +1,115 @@
+{
+  "overall_score": 6,
+  "first_impression": "Clean, card-based UI with a clear single-slot-at-a-time workflow. The header immediately tells you what you're filling. The suggested person stands out with a green border. However, several critical bugs and missing safeguards would slow down or frustrate an officer filling 65 slots under time pressure.",
+  "issues": [
+    {
+      "severity": "high",
+      "description": "No server-side validation on /api/assign - clicking an unavailable person card is blocked by the UI, but the API happily assigns anyone including ineligible/overlapping people. A race condition, stale UI, or crafted request can corrupt the schedule silently.",
+      "suggestion": "Add constraint validation inside assign_person() or the /api/assign route. Return an error if the person is not in the available list for the current slot.",
+      "file": "app.py",
+      "location": "api_assign route (line 358-388) and filler_engine.py assign_person()"
+    },
+    {
+      "severity": "high",
+      "description": "No double-click / rapid-click protection. Since assign() is async and refresh() is called after, a fast double-click will assign the same person twice (or assign two different people before the UI updates), potentially corrupting multi-person slots.",
+      "suggestion": "Add a global 'isProcessing' flag. Set it true before the fetch, false after refresh. Disable all card clicks and buttons while processing. Show a subtle loading indicator.",
+      "file": "app.py",
+      "location": "JS assign() function (line 291-301)"
+    },
+    {
+      "severity": "high",
+      "description": "Skipped slots are permanently lost. There is no UI to view or return to skipped slots. The skipped_slots set lives only in server memory with no persistence and no 'unskip' API. If you skip a slot by accident, you cannot get back to it without restarting the server.",
+      "suggestion": "Add a 'skipped slots' counter in the stats section (e.g., 'דילגת על 3 משמרות'). Add a 'חזור לדילוגים' button that clears skipped_slots. Optionally show skipped slots in a collapsible list.",
+      "file": "app.py",
+      "location": "api_skip route and JS skip() function"
+    },
+    {
+      "severity": "medium",
+      "description": "Assignment log (יומן שיבוצים) is client-side only in a JS array. Refreshing the page (F5, network hiccup, accidental navigation) wipes the entire log. The officer loses all context of what was done.",
+      "suggestion": "Store the log server-side in assignment_log (which already exists). Add a /api/log endpoint that returns recent entries. Populate logItems from the server on page load.",
+      "file": "app.py",
+      "location": "JS logItems array and renderBottom()"
+    },
+    {
+      "severity": "medium",
+      "description": "No confirmation before assigning. One tap assigns immediately. For a 4-person slot like כיתת כוננות, this is fine for speed. But for a 1-person slot like חמל, an accidental tap on the wrong card means you must undo and reassign - disruptive to flow.",
+      "suggestion": "Consider a brief visual confirmation on the clicked card (highlight for 200ms) before sending. Or add a small 'confirm' tooltip. Keep it fast - do not use a modal dialog.",
+      "file": "app.py",
+      "location": "JS assign() function"
+    },
+    {
+      "severity": "medium",
+      "description": "The header shows task color but both long tasks (חמל/סיור/כוננות) and short tasks (שג/מערבית) use very similar light blue vs light purple. The color difference is subtle. Under pressure, the officer may not register which task type they are filling.",
+      "suggestion": "Use more distinct colors or add an icon/emoji. Also add the shift type label explicitly: '8 שעות' or '2 שעות' next to the task name.",
+      "file": "app.py",
+      "location": "TASK_COLORS dict (line 96-101) and slot-header HTML"
+    },
+    {
+      "severity": "medium",
+      "description": "Badge showing task_count is positioned top-left (which is top-right visually in RTL). The number is small (12px font, 24px circle). Under time pressure scanning 24 cards, the task count is hard to read at a glance.",
+      "suggestion": "Make the badge larger (28-32px circle, 14px font). Consider adding a subtle background color gradient on the card itself based on task count (green=low, yellow=medium, orange=high) to make fairness visible at a glance.",
+      "file": "app.py",
+      "location": "CSS .card .badge (line 147-151)"
+    },
+    {
+      "severity": "medium",
+      "description": "No keyboard shortcuts for power users. Filling 65 slots means 65+ clicks minimum. Keyboard shortcuts like Enter to assign suggested, S to skip, Z to undo would dramatically speed up the workflow.",
+      "suggestion": "Add keydown listener: Enter/Space = assign suggested person, Escape = skip, Ctrl+Z = undo. Show shortcut hints on the buttons (e.g., 'דלג (Esc)').",
+      "file": "app.py",
+      "location": "JS section - needs new event listener"
+    },
+    {
+      "severity": "low",
+      "description": "The entire #app innerHTML is replaced on every render. This causes a visible flash/reflow, especially on slower devices. It also resets scroll position in the log section.",
+      "suggestion": "Use targeted DOM updates instead of innerHTML replacement, or at minimum preserve scroll position of the log section after render.",
+      "file": "app.py",
+      "location": "JS render() function (line 196-242)"
+    },
+    {
+      "severity": "low",
+      "description": "No visual distinction between 'not present today' and 'has a constraint conflict'. Both show as dimmed cards. An officer might wonder why someone who is present shows as unavailable - the reason text is tiny (11px) and in gray.",
+      "suggestion": "Use different opacity or border colors: red-tinted border for constraint conflicts (overlap/rest), gray for not present, orange for team/role ineligibility. Make the reason text 13px.",
+      "file": "app.py",
+      "location": "CSS .card.unavailable and .card .reason"
+    },
+    {
+      "severity": "low",
+      "description": "The progress stats section does not account for skipped slots. The 'empty' count includes skipped ones, making the officer think there is more work than there actually is (if they plan to leave skipped slots empty).",
+      "suggestion": "Add a 'skipped' count separate from 'empty'. Show: 'ריקים: X | דולגו: Y'.",
+      "file": "app.py",
+      "location": "renderBottom() stats section and /api/current-slot progress"
+    },
+    {
+      "severity": "low",
+      "description": "cache_version is passed to render_template_string but never used in the template. Static assets are inline so this is not a problem now, but if external CSS/JS is added later, caching issues will return.",
+      "suggestion": "Remove unused cache_version or add it as a template variable for future use.",
+      "file": "app.py",
+      "location": "line 324 and CACHE_VERSION (line 38)"
+    }
+  ],
+  "what_works_well": [
+    "Single-slot-at-a-time workflow eliminates decision paralysis - the officer always knows exactly what to fill next",
+    "Suggested person with green border and 'מומלץ' badge is immediately visible and guides fair distribution",
+    "Task count badge on each card lets you see at a glance who is overloaded",
+    "Multi-person slot handling (4 for כיתת כוננות, 3 for סיור) correctly stays on the same slot until all positions are filled, with clear X/Y counter",
+    "Unavailability reasons are translated to Hebrew and shown on cards - officer understands WHY someone cannot be assigned",
+    "Progress bar with percentage gives a satisfying sense of completion",
+    "Undo works correctly through the full chain - even 4 consecutive undos restore the slot properly",
+    "RTL layout is correct throughout - header, cards, buttons, log all flow right-to-left",
+    "Clean, minimal design with good use of whitespace - no visual clutter",
+    "Export to Excel button is always accessible - can download partial schedule at any time",
+    "Card hover effect (lift + shadow) gives clear affordance that cards are clickable"
+  ],
+  "missing_features": [
+    "Keyboard shortcuts (Enter=assign suggested, Esc=skip, Ctrl+Z=undo) - essential for filling 65 slots quickly",
+    "Return to skipped slots - currently skipped slots are permanently abandoned",
+    "Server-side assignment log persistence - log is lost on page refresh",
+    "Loading/processing state - no visual feedback during API calls",
+    "Per-person detail view - clicking a person should show their full assignment history and remaining availability",
+    "Bulk accept suggestions - a 'fill all with suggestions' or 'auto-fill next N' button for when the officer trusts the algorithm",
+    "Session persistence - if the browser tab crashes, there is no way to resume; the assignment_log and skipped_slots are lost",
+    "Night shift indicator - no visual cue that a slot is a night shift (23:00-07:00), which affects fairness perception",
+    "Team color coding - no way to visually distinguish which team a person belongs to at a glance across 24 cards",
+    "Confirmation or toast after successful assignment - the card just disappears/changes, no positive feedback"
+  ]
+}

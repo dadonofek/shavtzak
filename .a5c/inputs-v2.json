@@ -1,0 +1,4 @@
+{
+  "projectDir": "/Users/ofek_cubic_mac/Projects/shavtzak",
+  "prompt": "Enhance the shavtzak app: 1) Parse HTML attendance files from IDF system (פלגה א.html format), with configurable company availability cutoffs (א available until 12:00, פ always available). 2) Import previous schedule from Excel and plan one day forward. 3) Interactive mode: user selects person for slot, sees available personnel ranked by score. 4) Test everything thoroughly."
+}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}שבצק - לוח משמרות{% endblock %}
+
+{% block content %}
+<section class="interactive-header">
+    <div class="interactive-header-row">
+        <h2>לוח משמרות</h2>
+    </div>
+    <div class="interactive-controls">
+        <button class="btn btn-danger" id="btn-clear" title="נקה הכל והתחל מחדש">נקה הכל</button>
+        <button class="btn btn-primary btn-auto-fill" id="btn-auto-fill">מילוי אוטומטי</button>
+        <a href="{{ url_for('export') }}" class="btn btn-export">ייצוא</a>
+        <a href="{{ url_for('index') }}" class="btn btn-export">הגדרות</a>
+    </div>
+</section>
+
+<div class="interactive-layout-3col">
+    {# ---- People Panel (right side) ---- #}
+    <aside class="people-panel" id="people-panel">
+        <div class="people-panel-header">
+            <h3>אנשים</h3>
+            <select id="people-date-filter" class="people-date-select"></select>
+        </div>
+        <div class="people-filter-row">
+            <input type="text" id="people-search" placeholder="חיפוש..." class="people-search-input">
+            <label class="people-checkbox-label">
+                <input type="checkbox" id="people-available-only" checked> זמינים בלבד
+            </label>
+        </div>
+        <div id="people-teams-list" class="people-teams-list">
+            {# Rendered by JS #}
+        </div>
+    </aside>
+
+    {# ---- Schedule Grids (all days stacked) ---- #}
+    <section class="interactive-grid-section" id="grid-section">
+        <div id="all-days-container"></div>
+    </section>
+
+    {# ---- Candidate Panel (left side, opens on slot click) ---- #}
+    <aside class="candidate-panel" id="candidate-panel" style="display:none;">
+        <div class="panel-header">
+            <h3 class="panel-title" id="panel-title">בחר משבצת</h3>
+            <button class="panel-close" id="panel-close" title="סגור (Esc)">&times;</button>
+        </div>
+        <div class="panel-assigned" id="panel-assigned">
+            <h4>משובצים כעת</h4>
+            <div id="assigned-list"></div>
+        </div>
+        <div class="panel-candidates" id="panel-candidates">
+            <h4>מועמדים</h4>
+            <div id="candidates-list"></div>
+        </div>
+    </aside>
+</div>
+
+{# ---- Person Load Modal ---- #}
+<div class="person-load-overlay hidden" id="person-load-overlay" style="display:none;">
+    <div class="person-load-modal" id="person-load-modal">
+        <div class="modal-header">
+            <h3 id="modal-person-name">---</h3>
+            <button class="panel-close" id="modal-close">&times;</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='interactive.js') }}?v={{ range(100000) | random }}"></script>
+{% endblock %}

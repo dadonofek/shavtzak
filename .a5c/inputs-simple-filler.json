@@ -1,0 +1,5 @@
+{
+  "projectDir": "/Users/ofek_cubic_mac/Projects/shavtzak",
+  "excelPath": "/Users/ofek_cubic_mac/Projects/shavtzak/shavtzak_working_copy.xlsx",
+  "prompt": "Build a simple slot-by-slot interactive schedule filler. The current Flask UI is too complex. Replace with a minimal single-page web UI that iterates through each empty slot, shows ALL available people with suggestions, lets user click to assign, and writes directly to the Excel file. Must always show all available people, be very simple and intuitive. Include a human-like UX verification agent."
+}
